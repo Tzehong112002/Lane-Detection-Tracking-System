@@ -1,0 +1,48 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Generated output / private route logs
+*.log
+route_log.txt
+runs/
+build/
+dist/
+*.egg-info/
+
+# Large trained models (restore separately or use Git LFS)
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.engine
+
+# Packaged backups
+*.zip
+*.7z
+*.rar
