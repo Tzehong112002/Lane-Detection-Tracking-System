@@ -25,7 +25,7 @@ git clone https://github.com/Tzehong112002/Lane-Detection-Tracking-System.git
 cd Lane-Detection-Tracking-System
 ```
 
-The repository is private. Sign in with a GitHub account that has access.
+The source repository is public, so anyone can clone it without requesting access. The original model files and test recordings are stored separately in a private archive.
 
 ### 2. Create a virtual environment
 
@@ -55,14 +55,14 @@ The original 2023 environment is recorded in `road_lane/requirements.txt`. It co
 
 ### 4. Restore model weights
 
-The model files are intentionally not committed as normal Git objects. Obtain the original trusted model weights from the project backup and place them in these exact relative paths:
+The model files are intentionally not committed as normal Git objects. Authorized collaborators can download the original trusted weights from the [private project asset release](https://github.com/Tzehong112002/Lane-Detection-Tracking-System-Assets/releases/tag/v1.0.0-assets) and place them in these exact relative paths. The public repository alone does not include trained weights.
 
 | Required for the application | Destination |
 | --- | --- |
 | TuSimple lane detector | `road_lane/lane_model/tusimple_18.pth` |
 | YOLOv5 weights | `road_lane/yolov5s.pt` |
 
-The original backup also contains optional model variants (`vehicle_model.pt`, `yolov5s.onnx`, `yolov5s_simplified.onnx`), duplicate YOLOv5 weights and test video files. Restore them only if you need the associated workflows. GPU availability is detected automatically.
+The private release also contains optional model variants (`vehicle_model.pt`, `yolov5s.onnx`, `yolov5s_simplified.onnx`) for `road_lane/`, and four test recordings (`IMG_1289.mov`, `test5.mp4`, `rain.mkv`, `winding.mkv`) for `road_lane/videoTest/`. Restore them only if needed. GPU availability is detected automatically.
 
 ### 5. Configure local hardware and optional services
 
@@ -137,7 +137,7 @@ Keep trained weights, test recordings, local reports, route data and credentials
 
 ## Import and privacy notes
 
-Source code, configuration, original licence and UI assets were imported from the original project folder. For privacy, hardcoded weather/Twilio credentials, phone numbers, fixed GPS fallback coordinates and generated GPS outputs were removed from this repository copy. The private speech service-account file, trained model weights, recordings, reports, original .git history and Python caches are excluded. The original Drive backup was not modified.
+Source code, configuration, original licence and UI assets were imported from the original project folder. For privacy, hardcoded weather/Twilio credentials, phone numbers, fixed GPS fallback coordinates and generated GPS outputs were removed from this repository copy. The private speech service-account file, trained model weights, recordings, reports, original .git history and Python caches are excluded. The original source archive is retained separately; model weights and test media were verified and backed up in the private asset release.
 
 ## Attribution
 
