@@ -1,102 +1,144 @@
 # Lane Detection & Tracking System
 
-A computer vision final year project by Tan Tze Hong, built around Python, lane detection and deep learning. The original project contains a YOLOv5-based computer vision stack, lane detector modules and a desktop application.
+A computer vision final year project by **Tan Tze Hong**.
 
-> **Import status:** The repository has been initialized, but the original source files and model assets have not yet been imported. The setup instructions below describe the files observed in the original project folder and will need to be verified after import.
+A Python desktop application that combines lane detection and vehicle detection with a PyQt5 dashboard, GPS tracking, map visualisation, route logging, weather information, voice commands and optional emergency notifications.
 
-## Getting started
+> Academic prototype for demonstrations and controlled testing. It is not a certified driver-assistance or emergency-response system.
+
+## Technologies
+
+- Python 3.10 (recommended), PyQt5 and PyQtWebEngine
+- PyTorch, OpenCV, YOLOv5 and Ultra-Fast Lane Detection (TuSimple)
+- PySerial / NMEA GPS, Folium, OpenStreetMap and OpenWeather
+- Google Cloud Speech-to-Text and Twilio (optional integrations)
+- ReportLab, Selenium and Matplotlib
+
+## Clone and run
 
 ### 1. Clone the repository
 
-Install [Git](https://git-scm.com/), then run:
+Install Git and Python 3.10, then use PowerShell on Windows:
 
-```bash
+```powershell
 git clone https://github.com/Tzehong112002/Lane-Detection-Tracking-System.git
 cd Lane-Detection-Tracking-System
 ```
 
-This is a private repository. You must sign in to GitHub with an account that has repository access.
+The repository is private. Sign in with a GitHub account that has access.
 
-### 2. Create a Python virtual environment
-
-Use a Python version compatible with the project's original dependencies. After the source is imported, review `road_lane/requirements.txt` before installing.
-
-Windows (PowerShell):
+### 2. Create a virtual environment
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-macOS / Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 ```
 
 ### 3. Install dependencies
 
-From the repository root:
+CPU-only installation:
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r road_lane/requirements.txt
+```powershell
+python -m pip install torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r road_lane/requirements-windows.txt
 ```
 
-### 4. Model weights and configuration
+For a compatible NVIDIA CUDA 11.8 setup, use the matching CUDA wheels instead of the CPU command:
 
-Restore the required trained weights into their original relative paths before running. The original folder contains, among others:
-
-- `yolov5s.pt`
-- `road_lane/vehicle_model.pt`
-- `road_lane/yolov5s.pt`
-- `road_lane/yolov5s.onnx`
-- `road_lane/yolov5s_simplified.onnx`
-- `road_lane/lane_model/`
-
-Large model files should be managed separately or with Git LFS rather than committing oversized binary files directly. Review the application's configuration, local paths and external API settings. Do not commit personal credentials, API keys or private route data.
-
-### 5. Run the application
-
-The original project has an application file named `Final.py`. Once its dependencies, model files and settings have been restored, try:
-
-```bash
-cd road_lane
-python Final.py
+```powershell
+python -m pip install torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cu118
+python -m pip install -r road_lane/requirements-windows.txt
 ```
 
-The correct working directory and hardware requirements will be confirmed after source import and testing.
+The original 2023 environment is recorded in `road_lane/requirements.txt`. It contains historical local Conda file paths and a CUDA-specific PyTorch build, so the supplemental Windows install list is recommended over installing it directly. Dependencies and runtime compatibility have not been tested in a clean Windows environment.
 
-## Original project structure
+### 4. Restore model weights
 
-The following is a partial inventory of the original project (not yet present in this repository):
+The model files are intentionally not committed as normal Git objects. Obtain the original trusted model weights from the project backup and place them in these exact relative paths:
+
+| Required for the application | Destination |
+| --- | --- |
+| TuSimple lane detector | `road_lane/lane_model/tusimple_18.pth` |
+| YOLOv5 weights | `road_lane/yolov5s.pt` |
+
+The original backup also contains optional model variants (`vehicle_model.pt`, `yolov5s.onnx`, `yolov5s_simplified.onnx`), duplicate YOLOv5 weights and test video files. Restore them only if you need the associated workflows. GPU availability is detected automatically.
+
+### 5. Configure local hardware and optional services
+
+- The original GPS serial port is `COM3` (9600 baud), and the camera index is `1`. These may need adjustment in `road_lane/Final.py` for your computer.
+- A microphone is used by the original desktop application.
+- Weather, voice recognition and messaging credentials are **not** bundled. Supply your own local configuration when needed; never commit credentials.
+
+PowerShell configuration example (replace placeholders with your own values):
+
+```powershell
+$env:OPENWEATHER_API_KEY = "YOUR_API_KEY"
+$env:TWILIO_ACCOUNT_SID = "YOUR_ACCOUNT_SID"
+$env:TWILIO_AUTH_TOKEN = "YOUR_AUTH_TOKEN"
+$env:TWILIO_WHATSAPP_FROM = "whatsapp:YOUR_CONFIGURED_SENDER"
+$env:SPEECH_CREDENTIALS_PATH = "C:\path\to\your-service-account.json"
+```
+
+Messaging remains disabled unless enabled in the application's settings with a configured recipient. Do not use real emergency contacts during development. The default speech credential location is `road_lane/voice/voiceKey.json`, a file ignored by Git.
+
+### 6. Launch the application
+
+From the **repository root** (not inside the `road_lane` directory):
+
+```powershell
+python road_lane/Final.py
+```
+
+The original code uses root-relative paths and Windows-specific audio functionality. The application has not been validated on macOS or Linux. Use prerecorded or controlled test inputs, not live driving.
+
+## Project structure
 
 ```text
 Lane-Detection-Tracking-System/
-├── road_lane/
-│   ├── Final.py
-│   ├── requirements.txt
-│   ├── detect.py
-│   ├── models/
-│   ├── lane_model/
-│   ├── ultrafastLaneDetector/
-│   ├── utils/
-│   ├── classify/
-│   ├── segment/
-│   ├── data/
-│   ├── icons/
-│   └── videoTest/
-├── map.html
-└── README.md
+├── README.md
+├── .gitignore
+├── ReadMe.txt                      # Original project notes
+├── weather_icon.png
+└── road_lane/
+    ├── Final.py                    # Desktop application entry point
+    ├── requirements.txt            # Original dependency snapshot
+    ├── requirements-windows.txt    # Installation list for the GUI
+    ├── LICENSE                     # Original upstream licence
+    ├── models/                     # YOLOv5 model definitions
+    ├── ultrafastLaneDetector/      # Lane detection implementation
+    ├── utils/                      # YOLOv5 utility modules
+    ├── classify/                   # Classification tools
+    ├── segment/                    # Segmentation tools
+    ├── data/                       # Dataset configs and sample images
+    ├── icons/                      # Application icons
+    └── imges/                      # Lane indicators
 ```
 
-## Keeping your clone up to date
+## Working with Git
+
+Fetch the latest changes:
 
 ```bash
 git pull origin main
 ```
 
+After modifying your local source, review files before committing:
+
+```bash
+git status
+git add .
+git diff --cached
+git commit -m "Describe your changes"
+git push origin main
+```
+
+Keep trained weights, test recordings, local reports, route data and credentials out of normal commits. If sharing large model files is necessary, manage them with Git LFS or a separate authorized asset storage location.
+
+## Import and privacy notes
+
+Source code, configuration, original licence and UI assets were imported from the original project folder. For privacy, hardcoded weather/Twilio credentials, phone numbers, fixed GPS fallback coordinates and generated GPS outputs were removed from this repository copy. The private speech service-account file, trained model weights, recordings, reports, original .git history and Python caches are excluded. The original Drive backup was not modified.
+
 ## Attribution
 
-This academic project includes third-party computer vision components. Preserve the original upstream license, attribution and notices when importing the source. No new project-wide license has been selected.
+The original YOLOv5 code and its upstream GNU AGPL v3 licence are preserved under `road_lane/`. Retain the original copyright notices and applicable licence terms when redistributing. No new licence has been assigned to the author's original work.

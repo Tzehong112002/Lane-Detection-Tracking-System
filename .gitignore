@@ -1,23 +1,21 @@
-# Python bytecode and test caches
+# Python and virtual environments
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-
-# Virtual environments
 .venv/
 venv/
 env/
 ENV/
 
-# IDE and OS files
+# IDE / operating system
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Local configuration and secrets
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
@@ -25,24 +23,32 @@ Thumbs.db
 *.key
 credentials.json
 secrets.json
+road_lane/voice/voiceKey.json
 
-# Generated output / private route logs
+# Generated output and private GPS/report data
 *.log
 route_log.txt
+map.html
+route_map.html
+route_map.png
+route.pdf
+sampleReport.pdf
+temp_map_*.html
 runs/
 build/
 dist/
 *.egg-info/
 
-# Large trained models (restore separately or use Git LFS)
+# Large model weights and locally restored videos
 *.pt
 *.pth
 *.onnx
 *.h5
 *.ckpt
 *.engine
+road_lane/videoTest/
 
-# Packaged backups
+# Backups
 *.zip
 *.7z
 *.rar
